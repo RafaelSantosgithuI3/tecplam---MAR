@@ -2111,7 +2111,7 @@ export const exportModelLayout = async (model: string, workstations: any[], empl
         }
         const postosDoModelo = new Set(modelWorkstations.map((w: any) => normalize(w?.name)));
         const montadorEmployees = validEmployees
-            .filter((emp: any) => String(emp?.role || '').toUpperCase().includes('MONTADOR'));
+            .filter((emp: any) => String(emp?.role || '').toUpperCase().includes('MONTADOR(A)'));
         const employeeByMatricula = new Map(montadorEmployees.map((emp: any) => [String(emp?.matricula || ''), emp]));
 
         const currentByMatricula = new Map<string, any>();
@@ -2185,7 +2185,7 @@ export const exportModelLayout = async (model: string, workstations: any[], empl
         const unallocatedEmployees = validEmployees
             .filter(emp =>
                 !allocatedMatriculas.has(String(emp?.matricula || '').trim()) &&
-                String(emp?.role || '').toUpperCase().includes('MONTADOR')
+                String(emp?.role || '').toUpperCase().includes('MONTADOR(A)')
             )
             .sort((a: any, b: any) => normalize(a?.fullName).localeCompare(normalize(b?.fullName)));
 
@@ -2300,7 +2300,7 @@ export const exportGloveControlTemplate = async (employees: any[], leaderName: s
         const getRolePriority = (role: string) => {
             const r = (role || '').toLowerCase();
             if (r.includes('lider') || r.includes('líder')) return 0;
-            if (r.includes('desmonte')) return 1;
+            if (r.includes('operador multifuncional')) return 1;
             if (r.includes('alimentador')) return 2;
             return 3;
         };
@@ -2357,7 +2357,7 @@ export const exportGloveControlTemplate = async (employees: any[], leaderName: s
             row.getCell(5).alignment = centerAlignment;
             row.getCell(6).alignment = centerAlignment;
 
-            if ((rd.role || '').toUpperCase() !== 'MONTADOR') {
+            if ((rd.role || '').toUpperCase() !== 'MONTADOR(A)') {
                 row.getCell(3).font = { bold: true };
                 row.getCell(3).fill = highlightFill;
             }
